@@ -122,14 +122,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.on{display:flex}
-.box{background:#15151D;border:1px solid #2c2c36;border-radius:20px;max-width:420px;width:100%;padding:26px;position:relative}
+.box{max-height:94vh;overflow-y:auto;background:#15151D;border:1px solid #2c2c36;border-radius:20px;max-width:420px;width:100%;padding:26px;position:relative}
 .box h3{font-size:1.3rem;margin-bottom:4px}.box p{color:var(--mut);font-size:.92rem;margin-bottom:16px}
 .box label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}
 .box input,.box select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #33333d;background:#0E0E14;color:#fff;font:inherit;font-size:1rem}
 .box input:focus{outline:2px solid var(--gold);border-color:transparent}
 .box .btn{width:100%;margin-top:18px}.box .x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--mut);font-size:1.6rem;cursor:pointer}
 .box .err{color:#ff7a5c;font-size:.88rem;margin-top:10px;min-height:1em}
-.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .net{display:block;margin:0!important;cursor:pointer}
 .net input{position:absolute;opacity:0;width:0;height:0}
 .net span{display:block;text-align:center;padding:12px 6px;border-radius:12px;border:1px solid #33333d;background:#0E0E14;font-weight:700}
@@ -317,12 +317,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
   <form class="box" id="buyF">
     <button type="button" class="x" aria-label="Fermer" data-close>×</button>
     <h3 id="buyT">Recevoir la formation</h3>
-    <p>5 000 F · Au Bénin, tu paies directement ici avec MTN, Moov ou Celtiis : tu valides sur ton téléphone et la formation arrive tout de suite par email.</p>
+    <p>5 000 F · Tu paies directement ici avec ton Mobile Money : tu choisis ton opérateur, tu valides sur ton téléphone et la formation arrive tout de suite par email.</p>
     <label for="fN">Nom et prénom</label><input id="fN" name="name" required autocomplete="name" placeholder="Ex : Awa Sossou">
     <label for="fE">Email (pour recevoir la formation)</label><input id="fE" name="email" type="email" required autocomplete="email" placeholder="ton@email.com">
     <label for="fC">Pays</label><select id="fC" name="country" autocomplete="country"><option value="BJ" data-dial="229">🇧🇯 Bénin (+229)</option><option value="CI" data-dial="225">🇨🇮 Côte d'Ivoire (+225)</option><option value="TG" data-dial="228">🇹🇬 Togo (+228)</option><option value="SN" data-dial="221">🇸🇳 Sénégal (+221)</option><option value="NE" data-dial="227">🇳🇪 Niger (+227)</option><option value="BF" data-dial="226">🇧🇫 Burkina Faso (+226)</option><option value="ML" data-dial="223">🇲🇱 Mali (+223)</option><option value="GN" data-dial="224">🇬🇳 Guinée (+224)</option><option value="CM" data-dial="237">🇨🇲 Cameroun (+237)</option><option value="CG" data-dial="242">🇨🇬 Congo-Brazzaville (+242)</option><option value="GA" data-dial="241">🇬🇦 Gabon (+241)</option><option value="CD" data-dial="243">🇨🇩 RD Congo (+243)</option><option value="CF" data-dial="236">🇨🇫 Centrafrique (+236)</option><option value="FR" data-dial="33">🇫🇷 France (+33)</option><option value="BE" data-dial="32">🇧🇪 Belgique (+32)</option><option value="CH" data-dial="41">🇨🇭 Suisse (+41)</option><option value="" data-dial="">🌍 Autre pays</option></select>
     <label for="fP" id="fPL">Téléphone / WhatsApp</label><input id="fP" name="phone" type="tel" autocomplete="tel" placeholder="+229 01 23 45 67 89" value="+229 ">
-    <div id="fNetW"><label>Réseau Mobile Money</label><div class="nets"><label class="net"><input type="radio" name="network" value="mtn_bj" checked><span>MTN</span></label><label class="net"><input type="radio" name="network" value="moov_bj"><span>Moov</span></label><label class="net"><input type="radio" name="network" value="celtiis_bj"><span>Celtiis</span></label></div></div>
+    <div id="fNetW" style="display:none"><label>Ton opérateur Mobile Money</label><div class="nets" id="fNets"></div><div id="fOtpW" style="display:none"><label for="fO">Code de paiement (OTP)</label><p id="fOtpI" style="margin:0 0 8px;font-size:.85rem"></p><input id="fO" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div></div>
     <button class="btn" type="submit" id="fB">Continuer vers le paiement →</button>
     <div class="err" id="fErr"></div>
     <div class="wait" id="fWait" hidden><div class="spin"></div><p><b>📲 Regarde ton téléphone</b></p><p>Une demande de paiement de <b>5 000 F</b> vient d'être envoyée sur ton numéro. Valide-la avec ton <b>code secret Mobile Money</b>.</p><p style="font-size:.85rem!important;color:var(--mut)!important" id="fWaitT">En attente de ta validation…</p></div>
@@ -341,13 +341,34 @@ const fC=document.getElementById('fC'), fP=document.getElementById('fP');
 const dialOf=o=>o.dataset.dial||'';
 fC.addEventListener('change',()=>{ const d=dialOf(fC.selectedOptions[0]); const rest=fP.value.replace(/^\s*\+\d{1,3}\s*/,''); fP.value=d?('+'+d+' '+rest):rest; fP.focus(); });
 fP.addEventListener('input',()=>{ const v=fP.value.replace(/[^\d+]/g,''); if(v[0]!=='+') return; const opt=[...fC.options].filter(o=>o.dataset.dial).sort((a,b)=>b.dataset.dial.length-a.dataset.dial.length).find(o=>v.slice(1).startsWith(o.dataset.dial)); if(opt&&fC.value!==opt.value) fC.value=opt.value; });
-const fNetW=document.getElementById('fNetW'), fPL=document.getElementById('fPL'), fWait=document.getElementById('fWait'), fOk=document.getElementById('fOk'), fWaitT=document.getElementById('fWaitT');
-const isBJ=()=>fC.value==='BJ';
-const btnTxt=()=>isBJ()?'Payer 5 000 F maintenant':'Continuer vers le paiement →';
-function syncBJ(){ fNetW.style.display=isBJ()?'':'none'; fPL.textContent=isBJ()?'Numéro Mobile Money (celui qui va payer)':'Téléphone / WhatsApp'; if(!b.disabled) b.textContent=btnTxt(); }
-fC.addEventListener('change',syncBJ); fP.addEventListener('input',syncBJ); syncBJ();
+const fNetW=document.getElementById('fNetW'), fNets=document.getElementById('fNets'), fOtpW=document.getElementById('fOtpW'), fOtpI=document.getElementById('fOtpI'), fO=document.getElementById('fO'), fPL=document.getElementById('fPL'), fWait=document.getElementById('fWait'), fOk=document.getElementById('fOk'), fWaitT=document.getElementById('fWaitT');
+let NETS=null;
+const RANK=['mtn','orange','moov','wave','airtel','celtiis','togocel','free','expresso','mobi','djamo','paydunya'];
+const rk=c=>{const i=RANK.findIndex(p=>c.indexOf(p)===0);return i<0?99:i;};
+const netsOf=()=>((NETS&&NETS[fC.value])||[]).slice().sort((a,b)=>rk(a.code)-rk(b.code));
+const isDirect=()=>netsOf().length>0;
+const btnTxt=()=>isDirect()?'Payer 5 000 F maintenant':'Continuer vers le paiement →';
+function selNet(){ const n=f.querySelector('input[name=network]:checked'); return n?netsOf().find(x=>x.code===n.value):null; }
+function syncOtp(){ const n=selNet(); if(n&&n.otp){ fOtpW.style.display=''; fOtpI.textContent=(n.otp_instructions||'Ton opérateur demande un code de paiement avant de payer.').replace('{amount}','5000'); fO.required=true; } else { fOtpW.style.display='none'; fO.required=false; } }
+function renderNets(){
+  const list=netsOf(); fNets.innerHTML='';
+  list.forEach((n,i)=>{ const l=document.createElement('label'); l.className='net'; l.innerHTML='<input type="radio" name="network"><span></span>'; const inp=l.querySelector('input'); inp.value=n.code; if(i===0) inp.checked=true; inp.addEventListener('change',syncOtp); l.querySelector('span').textContent=n.name.replace(/\s*(Money|Mobile Money|MoMo|Cash)\b.*$/i,'').replace(/ (Bénin|Benin|CI|Cameroon|Cameroun|Burkina Faso|Mali|Niger|Togo|Senegal|Sénégal|Gabon|Congo Brazzaville|Côte d'Ivoire)$/i,'')||n.name; l.title=n.name; fNets.appendChild(l); });
+  fNetW.style.display=list.length?'':'none';
+  fPL.textContent=list.length?'Numéro Mobile Money (celui qui va payer)':'Téléphone / WhatsApp';
+  if(!b.disabled) b.textContent=btnTxt();
+  syncOtp();
+}
+const syncBJ=renderNets;
+fC.addEventListener('change',renderNets); fP.addEventListener('input',()=>{ const c=fC.value; setTimeout(()=>{ if(fC.value!==c) renderNets(); },0); });
+// Pays détecté automatiquement (fuseau horaire du téléphone)
+(function(){ try{
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  const map={'Africa/Porto-Novo':'BJ','Africa/Abidjan':'CI','Africa/Lome':'TG','Africa/Dakar':'SN','Africa/Niamey':'NE','Africa/Ouagadougou':'BF','Africa/Bamako':'ML','Africa/Conakry':'GN','Africa/Douala':'CM','Africa/Brazzaville':'CG','Africa/Libreville':'GA','Africa/Kinshasa':'CD','Africa/Lubumbashi':'CD','Africa/Bangui':'CF','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Zurich':'CH'};
+  const cc=map[tz]; if(cc&&[...fC.options].some(o=>o.value===cc)){ fC.value=cc; fC.dispatchEvent(new Event('change')); }
+}catch(x){} })();
+fetch(SCRIPT_URL+'?action=networks').then(r=>r.json()).then(d=>{ if(d&&d.networks){ NETS=d.networks; renderNets(); } }).catch(()=>{});
 const formEls=()=>[...f.children].filter(x=>x!==fWait&&x!==fOk&&!x.classList.contains('x'));
-function showPanel(p){ formEls().forEach(x=>x.style.display=p?'none':''); fWait.hidden=p!=='wait'; fOk.hidden=p!=='ok'; if(!p) syncBJ(); }
+function showPanel(p){ formEls().forEach(x=>x.style.display=p?'none':''); fWait.hidden=p!=='wait'; fOk.hidden=p!=='ok'; if(!p) renderNets(); }
 let pollT=null;
 async function poll(id, t0){
   if(Date.now()-t0>180000){ showPanel(null); err.textContent="Toujours pas de validation. Si tu as bien validé, tu recevras l'email dans quelques minutes. Sinon, réessaie."; b.disabled=false; b.textContent=btnTxt(); return; }
@@ -360,10 +381,10 @@ async function poll(id, t0){
   pollT=setTimeout(()=>poll(id,t0),4000);
 }
 f.addEventListener('submit',async e=>{
-  e.preventDefault(); err.textContent=''; b.disabled=true; b.textContent=isBJ()?'Envoi de la demande de paiement…':'Préparation du paiement…';
+  e.preventDefault(); err.textContent=''; b.disabled=true; b.textContent=isDirect()?'Envoi de la demande de paiement…':'Préparation du paiement…';
   try{
     const payload={name:f.name.value,email:f.email.value,phone:(f.phone.value.replace(/\D/g,'').length>5?f.phone.value:''),country:f.country.value};
-    if(isBJ()){ const n=f.querySelector('input[name=network]:checked'); payload.network=n?n.value:''; }
+    if(isDirect()){ const n=f.querySelector('input[name=network]:checked'); payload.network=n?n.value:''; if(fO.value.trim()) payload.otp=fO.value.trim(); }
     const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
     const d=await r.json();
     if(d.ok&&d.payment_id){ showPanel('wait'); clearTimeout(pollT); pollT=setTimeout(()=>poll(d.payment_id,Date.now()),5000); return; }
