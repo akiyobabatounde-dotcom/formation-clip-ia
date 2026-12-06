@@ -138,6 +138,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 .spin{width:44px;height:44px;border:4px solid #33333d;border-top-color:var(--gold);border-radius:50%;margin:10px auto 16px;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .okbig{font-size:2.6rem;margin:6px 0 8px}
+#fWait{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 30%,#1d1a10,#0B0B0F 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
+#fWait[hidden]{display:none}
+#fWait b{display:inline!important;margin:0!important;font-size:inherit!important}
+#fWait h2{font-size:1.5rem;margin:6px 0 10px;color:#fff}
+#fWait .op{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:30px;background:#2a2412;color:var(--gold2);font-weight:700;font-size:.9rem}
+.ring{position:relative;width:170px;height:170px;margin:18px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800;color:#fff}
+.ring .t small{font-size:.75rem;font-weight:600;color:var(--mut)}
+#fWait .wsteps{max-width:380px;text-align:left;margin:6px auto 0;color:var(--txt);font-size:.98rem;line-height:1.55}
 .thanks{display:none;background:linear-gradient(135deg,#1f3a2a,#14241b);border-bottom:1px solid #2e5a3f;padding:14px 0;text-align:center;font-weight:600}
 .thanks.on{display:block}
 </style>
@@ -325,7 +335,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
     <div id="fNetW" style="display:none"><label>Ton opérateur Mobile Money</label><div class="nets" id="fNets"></div><div id="fOtpW" style="display:none"><label for="fO">Code de paiement (OTP)</label><p id="fOtpI" style="margin:0 0 8px;font-size:.85rem"></p><input id="fO" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div></div>
     <button class="btn" type="submit" id="fB">Continuer vers le paiement →</button>
     <div class="err" id="fErr"></div>
-    <div class="wait" id="fWait" hidden><div class="spin"></div><p><b>⏳ Patiente quelques instants…</b></p><p>La demande de paiement de <b>5 000 F</b> arrive sur ton téléphone. Cela peut prendre jusqu'à <b>1 minute</b>.</p><p>📲 <b>Vérifie ton téléphone</b> et <b>valide le paiement</b> avec ton code secret Mobile Money.</p><p style="font-size:.85rem!important;color:var(--gold2)!important" id="fWaitT">Ne ferme pas cette page.</p></div>
+    <div id="fWait" hidden><div class="okbig">📲</div><h2>Vérifie ton téléphone</h2><div class="op" id="fWaitOp">Mobile Money</div><p style="color:var(--txt);max-width:380px;margin:0 auto">Une demande de paiement de <b>5 000 F</b> arrive sur ton téléphone. <b>Confirme le paiement avec ton code secret</b> dans la minute.</p><div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="76" stroke="#2c2c36" stroke-width="10" fill="none"/><circle id="fRing" cx="85" cy="85" r="76" stroke="#F2C14E" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0"/></svg><div class="t"><span id="fCount">01:00</span><small>pour confirmer</small></div></div><div class="wsteps">1. Regarde l'écran de ton téléphone (ou tes notifications).<br>2. Vérifie le montant : <b>5 000 F</b>.<br>3. Tape ton <b>code secret Mobile Money</b> pour confirmer.</div><p style="font-size:.88rem;color:var(--gold2);margin-top:16px" id="fWaitT">Ne ferme pas cette page.</p></div>
     <div class="wait" id="fOk" hidden><div class="okbig">✅</div><p><b>Paiement reçu, merci !</b></p><p>La formation vient d'être envoyée à <b id="fOkE"></b>. Pense à regarder aussi dans tes spams.</p><p style="font-size:.85rem!important;color:var(--mut)!important">Un souci ? WhatsApp +229 01 46 97 25 65</p></div>
   </form>
 </div>
@@ -368,7 +378,15 @@ fC.addEventListener('change',renderNets); fP.addEventListener('input',()=>{ cons
 }catch(x){} })();
 fetch(SCRIPT_URL+'?action=networks').then(r=>r.json()).then(d=>{ if(d&&d.networks){ NETS=d.networks; renderNets(); } }).catch(()=>{});
 const formEls=()=>[...f.children].filter(x=>x!==fWait&&x!==fOk&&!x.classList.contains('x'));
-function showPanel(p){ formEls().forEach(x=>x.style.display=p?'none':''); fWait.hidden=p!=='wait'; fOk.hidden=p!=='ok'; if(!p) renderNets(); }
+function showPanel(p){ if(p!=='wait') stopCountdown(); formEls().forEach(x=>x.style.display=p?'none':''); fWait.hidden=p!=='wait'; fOk.hidden=p!=='ok'; if(!p) renderNets(); }
+let cdT=null;
+function startCountdown(){
+  clearInterval(cdT); const total=60, t0=Date.now(), ring=document.getElementById('fRing'), cnt=document.getElementById('fCount');
+  const tick=()=>{ const left=Math.max(0,total-Math.floor((Date.now()-t0)/1000)); cnt.textContent='00:'+String(left).padStart(2,'0'); ring.style.strokeDashoffset=String(477.5*(1-left/total));
+    if(left===0){ clearInterval(cdT); cnt.textContent='⏳'; fWaitT.textContent="Le temps est écoulé. Si tu as déjà confirmé, patiente encore un peu : on vérifie ton paiement…"; } };
+  tick(); cdT=setInterval(tick,500);
+}
+function stopCountdown(){ clearInterval(cdT); }
 let pollT=null;
 async function poll(id, t0){
   if(Date.now()-t0>240000){ showPanel(null); err.textContent="Toujours pas de validation. Si tu as bien validé, tu recevras l'email dans quelques minutes. Sinon, réessaie."; b.disabled=false; b.textContent=btnTxt(); return; }
@@ -377,7 +395,7 @@ async function poll(id, t0){
     if(d.status==='SUCCESS'){ document.getElementById('fOkE').textContent=f.email.value; showPanel('ok'); return; }
     if(d.status==='FAILED'||d.status==='CANCELLED'){ showPanel(null); err.textContent="Le paiement n'a pas abouti (refusé, annulé ou solde insuffisant). Vérifie ton solde et réessaie."; b.disabled=false; b.textContent=btnTxt(); return; }
   }catch(x){}
-  const s=Math.round((Date.now()-t0)/1000); fWaitT.textContent=s<30?'Demande envoyée ✅ Vérifie ton téléphone et valide le paiement. Ne ferme pas cette page.':(s<90?'Toujours en attente de ta validation… Regarde aussi tes notifications et tes SMS.':'La demande peut mettre un peu de temps. Si rien n\'arrive, compose le menu de ton Mobile Money pour voir les paiements en attente.');
+  const s=Math.round((Date.now()-t0)/1000); if(s>=60) fWaitT.textContent=s<120?'Toujours en attente de ta confirmation… Si tu as déjà confirmé, patiente un peu.':'Si rien n\'est arrivé, ouvre le menu de ton Mobile Money pour voir les paiements en attente.';
   pollT=setTimeout(()=>poll(id,t0),4000);
 }
 f.addEventListener('submit',async e=>{
@@ -385,10 +403,10 @@ f.addEventListener('submit',async e=>{
   try{
     const payload={name:f.name.value,email:f.email.value,phone:(f.phone.value.replace(/\D/g,'').length>5?f.phone.value:''),country:f.country.value};
     if(isDirect()){ const n=f.querySelector('input[name=network]:checked'); payload.network=n?n.value:''; if(fO.value.trim()) payload.otp=fO.value.trim(); }
-    if(isDirect()){ fWaitT.textContent='Envoi de la demande à ton opérateur… Ne ferme pas cette page.'; showPanel('wait'); }
+    if(isDirect()){ const sn=selNet(); document.getElementById('fWaitOp').textContent=(sn?sn.name:'Mobile Money')+' · '+(f.phone.value||''); document.getElementById('fCount').textContent='01:00'; document.getElementById('fRing').style.strokeDashoffset='0'; fWaitT.textContent='Envoi de la demande à ton opérateur… Ne ferme pas cette page.'; showPanel('wait'); }
     const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
     const d=await r.json();
-    if(d.ok&&d.payment_id){ showPanel('wait'); clearTimeout(pollT); fWaitT.textContent='Demande envoyée ✅ Vérifie ton téléphone et valide le paiement. Ne ferme pas cette page.'; pollT=setTimeout(()=>poll(d.payment_id,Date.now()),5000); return; }
+    if(d.ok&&d.payment_id){ showPanel('wait'); clearTimeout(pollT); fWaitT.textContent='Demande envoyée ✅ Ne ferme pas cette page.'; startCountdown(); pollT=setTimeout(()=>poll(d.payment_id,Date.now()),5000); return; }
     if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return; }
     showPanel(null); err.textContent=d.error||'Erreur, réessaie.';
   }catch(x){ showPanel(null); err.textContent='Connexion impossible. Réessaie ou écris-nous sur WhatsApp.'; }
