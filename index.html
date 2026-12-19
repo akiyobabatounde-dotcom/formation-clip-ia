@@ -130,6 +130,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 .thanks{display:none;background:linear-gradient(135deg,#1f3a2a,#14241b);border-bottom:1px solid #2e5a3f;padding:14px 0;text-align:center;font-weight:600}
 .thanks.on{display:block}
 </style>
+<script>
+/* Pixel Meta : actif seulement sur le site en ligne */
+if(/github\.io$|blessmaxdigital\.com$/.test(location.hostname)){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1962082028532991');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Formation Video IA',value:5000,currency:'XOF'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-buy]');if(a&&window.fbq){fbq('track','InitiateCheckout',{content_name:'Formation Video IA',value:5000,currency:'XOF'});}},true);
+</script>
 </head>
 <body>
 
