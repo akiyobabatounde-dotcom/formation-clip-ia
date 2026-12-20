@@ -366,10 +366,10 @@ const dialOf=o=>o.dataset.dial||'';
 fC.addEventListener('change',()=>{ const d=dialOf(fC.selectedOptions[0]); const rest=fP.value.replace(/^\s*\+\d{1,3}\s*/,''); fP.value=d?('+'+d+' '+rest):rest; fP.focus(); });
 fP.addEventListener('input',()=>{ const v=fP.value.replace(/[^\d+]/g,''); if(v[0]!=='+') return; const opt=[...fC.options].filter(o=>o.dataset.dial).sort((a,b)=>b.dataset.dial.length-a.dataset.dial.length).find(o=>v.slice(1).startsWith(o.dataset.dial)); if(opt&&fC.value!==opt.value) fC.value=opt.value; });
 const fNetW=document.getElementById('fNetW'), fNets=document.getElementById('fNets'), fOtpW=document.getElementById('fOtpW'), fOtpI=document.getElementById('fOtpI'), fO=document.getElementById('fO'), fPL=document.getElementById('fPL'), fWait=document.getElementById('fWait'), fOk=document.getElementById('fOk'), fWaitT=document.getElementById('fWaitT');
-let NETS=null;
+let NETS=null; const NETC={};
 const RANK=['mtn','orange','moov','wave','airtel','celtiis','togocel','free','expresso','mobi','djamo','paydunya'];
 const rk=c=>{const i=RANK.findIndex(p=>c.indexOf(p)===0);return i<0?99:i;};
-const netsOf=()=>((NETS&&NETS[fC.value])||[]).slice().sort((a,b)=>rk(a.code)-rk(b.code));
+const netsOf=()=>((NETC[fC.value])||[]).slice().sort((a,b)=>rk(a.code)-rk(b.code));
 const isDirect=()=>netsOf().length>0;
 const btnTxt=()=>isDirect()?'Payer 5 000 F maintenant':'Continuer vers le paiement →';
 function selNet(){ const n=f.querySelector('input[name=network]:checked'); return n?netsOf().find(x=>x.code===n.value):null; }
@@ -383,14 +383,16 @@ function renderNets(){
   syncOtp();
 }
 const syncBJ=renderNets;
-fC.addEventListener('change',renderNets); fP.addEventListener('input',()=>{ const c=fC.value; setTimeout(()=>{ if(fC.value!==c) renderNets(); },0); });
+fC.addEventListener('change',renderNets); fC.addEventListener('change',()=>loadNets()); fP.addEventListener('input',()=>{ const c=fC.value; setTimeout(()=>{ if(fC.value!==c) loadNets(); },0); });
 // Pays détecté automatiquement (fuseau horaire du téléphone)
 (function(){ try{
   const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
   const map={'Africa/Porto-Novo':'BJ','Africa/Abidjan':'CI','Africa/Lome':'TG','Africa/Dakar':'SN','Africa/Niamey':'NE','Africa/Ouagadougou':'BF','Africa/Bamako':'ML','Africa/Conakry':'GN','Africa/Douala':'CM','Africa/Brazzaville':'CG','Africa/Libreville':'GA','Africa/Kinshasa':'CD','Africa/Lubumbashi':'CD','Africa/Bangui':'CF','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Zurich':'CH'};
   const cc=map[tz]; if(cc&&[...fC.options].some(o=>o.value===cc)){ fC.value=cc; fC.dispatchEvent(new Event('change')); }
 }catch(x){} })();
-fetch(SCRIPT_URL+'?action=networks').then(r=>r.json()).then(d=>{ if(d&&d.networks){ NETS=d.networks; renderNets(); } }).catch(()=>{});
+function loadNets(){ const cc=fC.value; if(!cc||NETC[cc]!==undefined){ renderNets(); return; } NETC[cc]=null;
+  fetch(SCRIPT_URL+'?action=networks&country='+encodeURIComponent(cc)).then(r=>r.json()).then(d=>{ const mp=(d&&d.networks)||{}; const arr=Array.isArray(mp)?mp:Object.keys(mp).map(k=>({code:k,name:mp[k],otp:/^orange_(ci|bf)/.test(k),otp_instructions:"Ton opérateur demande un code de paiement : compose le code indiqué par Orange Money pour l'obtenir, puis tape-le ici."})); NETC[cc]=arr; if(fC.value===cc) renderNets(); }).catch(()=>{ NETC[cc]=[]; if(fC.value===cc) renderNets(); }); }
+loadNets();
 const formEls=()=>[...f.children].filter(x=>x!==fWait&&x!==fOk&&!x.classList.contains('x'));
 function showPanel(p){ if(p!=='wait') stopCountdown(); formEls().forEach(x=>x.style.display=p?'none':''); fWait.hidden=p!=='wait'; fOk.hidden=p!=='ok'; if(!p) renderNets(); }
 let cdT=null;
