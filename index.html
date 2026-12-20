@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formation Vidéo IA & Avatar — Clips, pubs et vidéos pro sans tournage | BLESSMAX DIGITAL</title>
-<meta name="description" content="Apprends à créer des clips, des pubs et des vidéos d'entreprise avec un avatar IA, et à les vendre. Guide PDF illustré + 6 vidéos. 5 000 F.">
+<title>Formation Vidéo IA & Avatar — Des vidéos qui vendent tes produits et tes formations | BLESSMAX DIGITAL</title>
+<meta name="description" content="Apprends à créer avec l'IA des vidéos qui vendent : pubs produits, vidéos pour vendre tes formations, vidéos pour tes clients. Guide PDF illustré + 6 vidéos. 5 000 F.">
 <meta property="og:title" content="Formation Vidéo IA & Avatar — BLESSMAX DIGITAL">
 <meta property="og:description" content="Clips, pubs et vidéos pro avec un avatar IA, sans tournage. Guide PDF + 6 vidéos. 5 000 F.">
 <meta property="og:image" content="og.jpg">
@@ -120,22 +120,45 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.on{display:flex}
-.box{background:#15151D;border:1px solid #2c2c36;border-radius:20px;max-width:420px;width:100%;padding:26px;position:relative}
+.box{max-height:94vh;overflow-y:auto;background:#15151D;border:1px solid #2c2c36;border-radius:20px;max-width:420px;width:100%;padding:26px;position:relative}
 .box h3{font-size:1.3rem;margin-bottom:4px}.box p{color:var(--mut);font-size:.92rem;margin-bottom:16px}
 .box label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}
 .box input,.box select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #33333d;background:#0E0E14;color:#fff;font:inherit;font-size:1rem}
 .box input:focus{outline:2px solid var(--gold);border-color:transparent}
 .box .btn{width:100%;margin-top:18px}.box .x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--mut);font-size:1.6rem;cursor:pointer}
 .box .err{color:#ff7a5c;font-size:.88rem;margin-top:10px;min-height:1em}
+.nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.net{display:block;margin:0!important;cursor:pointer}
+.net input{position:absolute;opacity:0;width:0;height:0}
+.net span{display:block;text-align:center;padding:12px 6px;border-radius:12px;border:1px solid #33333d;background:#0E0E14;font-weight:700}
+.net input:checked+span{border-color:var(--gold);background:#2a2412;color:var(--gold2)}
+.wait{text-align:center;padding:8px 0}.wait p{color:var(--txt)!important;font-size:1rem!important}
+.spin{width:44px;height:44px;border:4px solid #33333d;border-top-color:var(--gold);border-radius:50%;margin:10px auto 16px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.okbig{font-size:2.6rem;margin:6px 0 8px}
+#fWait{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 30%,#1d1a10,#0B0B0F 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
+#fWait[hidden]{display:none}
+#fWait b{display:inline!important;margin:0!important;font-size:inherit!important}
+#fWait h2{font-size:1.5rem;margin:6px 0 10px;color:#fff}
+#fWait .op{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:30px;background:#2a2412;color:var(--gold2);font-weight:700;font-size:.9rem}
+.ring{position:relative;width:170px;height:170px;margin:18px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800;color:#fff}
+.ring .t small{font-size:.75rem;font-weight:600;color:var(--mut)}
+#fWait .wsteps{max-width:380px;text-align:left;margin:6px auto 0;color:var(--txt);font-size:.98rem;line-height:1.55}
+.price s{color:var(--mut);font-size:.6em;font-weight:600;margin-right:8px}
+.demos.three{grid-template-columns:repeat(3,1fr);max-width:1000px}
+@media (max-width:860px){.demos.three{grid-template-columns:1fr}}
+.cta-mid{text-align:center;margin-top:34px}
+.cta-mid .note{margin-top:10px}
 .thanks{display:none;background:linear-gradient(135deg,#1f3a2a,#14241b);border-bottom:1px solid #2e5a3f;padding:14px 0;text-align:center;font-weight:600}
 .thanks.on{display:block}
 </style>
 <script>
-/* Pixel Meta : actif seulement sur le site en ligne */
 if(/github\.io$|blessmaxdigital\.com$/.test(location.hostname)){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1962082028532991');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Formation Video IA',value:5000,currency:'XOF'});}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-buy]');if(a&&window.fbq){fbq('track','InitiateCheckout',{content_name:'Formation Video IA',value:5000,currency:'XOF'});}},true);
+window.px=function(e,d){try{window.fbq&&fbq('track',e,Object.assign({content_name:'Formation Video IA',value:5000,currency:'XOF'},d||{}))}catch(x){}};
 </script>
 </head>
 <body>
@@ -149,23 +172,23 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- HERO -->
 <section class="hero"><div class="wrap">
   <div>
-    <span class="badge">● Nouvelle formation · Guide PDF + 6 vidéos</span>
-    <h1>Crée des <span class="gold">vidéos IA avec un avatar</span>… et vends-les.</h1>
-    <p class="lead">Une photo suffit : l'avatar <b>parle, chante, danse et change de décor</b>. Pubs d'entreprise, présentations, tutoriels, clips musicaux… Sans caméra, sans studio, sans tournage. Je te montre tout, étape par étape, avec mes vraies captures d'écran.</p>
+    <span class="badge">● Formation 100 % en ligne · Guide PDF + 6 vidéos</span>
+    <h1>Fais des <span class="gold">vidéos IA qui vendent</span> tes produits et tes formations… sans caméra.</h1>
+    <p class="lead">Une photo suffit : ton avatar <b>présente ton produit, explique ta formation, parle à tes clients</b>. Pubs pour ta boutique, vidéos pour vendre tes formations ou tes ebooks, vidéos pour tes clients… Sans caméra, sans studio. Je te montre tout, étape par étape, avec mes vraies captures d'écran.</p>
     <ul class="checks">
-      <li>Créer ton avatar et ses décors (bureau, boutique, studio, scène…)</li>
-      <li>Le faire parler (pubs, présentations) ou chanter (clips) avec le lip-sync</li>
-      <li>Monter tes vidéos, fixer tes prix et trouver tes premiers clients</li>
+      <li>Des pubs qui font vendre tes produits (boutique, statut WhatsApp, Facebook)</li>
+      <li>Des vidéos pour vendre tes formations, tes ebooks et tes services</li>
+      <li>Des vidéos pour les commerçants et entreprises autour de toi : un vrai revenu</li>
     </ul>
     <div class="price-line">
       <a class="btn" href="https://link.saspay.me/68cfwxkkpai" data-buy>Je veux la formation →</a>
-      <div class="price">5 000 F <small>paiement unique</small></div>
+      <div class="price"><s>8 000 F</s>5 000 F <small>prix de lancement · paiement unique</small></div>
     </div>
-    <p class="note">Paiement sécurisé par SasPay · Mobile Money ou carte · Livraison par email</p>
+    <p class="note">Paiement Mobile Money directement sur la page · Formation reçue tout de suite par email</p>
   </div>
   <div class="phone">
-    <video src="demo.mp4" poster="demo_poster.jpg" controls playsinline preload="metadata"></video>
-    <span class="tag">Fait avec cette méthode</span>
+    <video src="pub_commercants.mp4" poster="pub_commercants_poster.jpg" controls playsinline preload="metadata"></video>
+    <span class="tag">Cette pub est faite avec l'IA</span>
   </div>
 </div></section>
 
@@ -187,12 +210,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- DEMOS -->
 <section><div class="wrap">
   <p class="kick">Exemples réels</p>
-  <h2>Faits avec cette méthode</h2>
-  <p class="lead">Une vidéo de pub où l'avatar parle, et un clip où il chante. Même photo de départ, zéro tournage.</p>
-  <div class="demos">
-    <figure><div class="phone sm"><video src="demo_pro.mp4" poster="demo_pro_poster.jpg" controls playsinline preload="metadata"></video></div><figcaption><b>Pub entreprise</b> · l'avatar parle</figcaption></figure>
-    <figure><div class="phone sm"><video src="demo.mp4" poster="demo_poster.jpg" controls playsinline preload="metadata"></video></div><figcaption><b>Clip musical</b> · l'avatar chante</figcaption></figure>
+  <h2>3 vidéos que tu sauras faire</h2>
+  <p class="lead">Toutes faites avec la même méthode, à partir d'une simple photo. Aucun tournage.</p>
+  <div class="demos three">
+    <figure><div class="phone sm"><video src="pub_commercants.mp4" poster="pub_commercants_poster.jpg" controls playsinline preload="metadata"></video></div><figcaption><b>Pub produits</b> · pour un commerçant (promo de fêtes)</figcaption></figure>
+    <figure><div class="phone sm"><video src="pub_formation.mp4" poster="pub_formation_poster.jpg" controls playsinline preload="metadata"></video></div><figcaption><b>Vidéo pour vendre une formation</b> · l'avatar convainc</figcaption></figure>
+    <figure><div class="phone sm"><video src="demo_pro.mp4" poster="demo_pro_poster.jpg" controls playsinline preload="metadata"></video></div><figcaption><b>Pub entreprise</b> · présentation pro</figcaption></figure>
   </div>
+  <p class="lead" style="margin:26px auto 0;text-align:center">Bonus : tu apprends aussi à faire <b>chanter</b> ton avatar pour des jingles et des clips.</p>
+  <div class="cta-mid"><a class="btn" href="https://link.saspay.me/68cfwxkkpai" data-buy>Je veux savoir faire ces vidéos · 5 000 F</a><p class="note">Paiement en 1 minute avec ton Mobile Money</p></div>
 </div></section>
 
 <!-- CONTENU -->
@@ -206,9 +232,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <p class="kick">Ce que tu reçois</p>
     <h2>Tout pour créer tes vidéos et les vendre</h2>
     <ul class="list">
-      <li><div class="num">1</div><div><b>Le guide PDF de 27 pages</b><span>13 modules, chaque étape illustrée par une vraie capture annotée.</span></div></li>
-      <li><div class="num">2</div><div><b>6 vidéos écran</b><span>Avatar, décors et tenues, voix, vidéos d'entreprise, chanson Suno, lip-sync, plans animés.</span></div></li>
-      <li><div class="num">3</div><div><b>Prompts et scripts prêts à copier</b><span>Scripts de pub et de présentation, styles Suno, décors, plans animés.</span></div></li>
+      <li><div class="num">1</div><div><b>Le guide PDF de 30 pages</b><span>13 modules + le bonus clients, chaque étape illustrée par une vraie capture annotée.</span></div></li>
+      <li><div class="num">2</div><div><b>6 vidéos écran</b><span>Avatar, décors et tenues, voix, pubs produits, vidéos d'entreprise, chanson, lip-sync, plans animés.</span></div></li>
+      <li><div class="num">3</div><div><b>Prompts et scripts prêts à copier</b><span>Scripts de pub, de vente de formation et de présentation, styles de chansons, décors, plans animés.</span></div></li>
       <li><div class="num">4</div><div><b>La partie business</b><span>Grille de prix, réglages de pub Facebook, message WhatsApp, check-list client.</span></div></li>
     </ul>
   </div>
@@ -217,14 +243,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- PROGRAMME -->
 <section class="alt"><div class="wrap">
   <p class="kick">Le programme</p>
-  <h2>13 modules, du zéro au premier client</h2>
+  <h2>13 modules + 1 bonus, du zéro au premier client</h2>
   <div class="mods">
     <div class="mod"><span class="n">01</span><p>Le business : ce que tu vas vendre</p></div>
     <div class="mod"><span class="n">02</span><p>Les outils et le budget</p></div>
     <div class="mod"><span class="n">03</span><p>Créer ton avatar</p></div>
     <div class="mod"><span class="n">04</span><p>Créer les décors (styles)</p></div>
     <div class="mod"><span class="n">05</span><p>Changer la tenue sans changer le visage</p></div>
-    <div class="mod"><span class="n">06</span><p>Créer la chanson avec Suno</p></div>
+    <div class="mod"><span class="n">06</span><p>Créer la chanson avec l'IA</p></div>
     <div class="mod"><span class="n">07</span><p>Préparer la voix</p></div>
     <div class="mod"><span class="n">08</span><p>Faire chanter l'avatar (lip-sync)</p></div>
     <div class="mod"><span class="n">09</span><p>Les plans animés</p></div>
@@ -232,6 +258,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="mod"><span class="n">11</span><p>Vidéos parlées pour entreprises</p></div>
     <div class="mod"><span class="n">12</span><p>Trouver des clients et vendre</p></div>
     <div class="mod"><span class="n">13</span><p>Bonus : prompts, scripts, check-list</p></div>
+    <div class="mod"><span class="n">14</span><p>Bonus : lancer ta pub Facebook et trouver tes premiers clients</p></div>
   </div>
 </div></section>
 
@@ -261,7 +288,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <tr><td>Vidéo parlée (pub, présentation)</td><td>Entreprises, PME</td><td>50 000 F+</td></tr>
     <tr><td>Forfait vidéos mensuel</td><td>Entreprises, commerçants</td><td>150 000 F / mois+</td></tr>
   </table>
-  <p class="note">Les résultats dépendent de ton travail et de ta prospection. Les outils utilisés (ElevenLabs, Suno) ont leurs propres abonnements, détaillés dans le module 2.</p>
+  <p class="note">Les résultats dépendent de ton travail et de ta prospection. Les outils IA utilisés ont leurs propres abonnements, détaillés dans le module 2.</p>
+  <div class="cta-mid"><a class="btn" href="https://link.saspay.me/68cfwxkkpai" data-buy>Je commence maintenant · 5 000 F</a></div>
 </div></section>
 
 <!-- COMMENT -->
@@ -269,7 +297,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <p class="kick">Comment ça marche</p>
   <h2>Tu reçois ta formation en 3 étapes</h2>
   <div class="steps">
-    <div class="step"><h3>Paie 5 000 F</h3><p>Clique sur le bouton et paie avec SasPay (Mobile Money ou carte). Indique bien ton <b>adresse email</b>.</p></div>
+    <div class="step"><h3>Paie 5 000 F</h3><p>Remplis le formulaire (nom, <b>email</b>, numéro Mobile Money) et valide la demande de paiement qui arrive sur ton téléphone.</p></div>
     <div class="step"><h3>Paiement vérifié</h3><p>Ton paiement est confirmé par SasPay. Un souci ? Écris-nous sur WhatsApp au +229 01 46 97 25 65.</p></div>
     <div class="step"><h3>Reçois la formation par email</h3><p>Tu reçois le lien de téléchargement (PDF + 6 vidéos) dans ta boîte email. Pense à vérifier les spams.</p></div>
   </div>
@@ -285,9 +313,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <h2>Tu te demandes peut-être…</h2>
   <div class="faq">
     <details><summary>C'est seulement pour faire des clips musicaux ?</summary><p>Non. Le guide couvre aussi les vidéos parlées pour les entreprises : pubs, présentations, tutoriels, annonces, messages de sensibilisation. Les clips musicaux sont un usage parmi d'autres.</p></details>
-    <details><summary>Je ne sais pas faire de montage, c'est pour moi ?</summary><p>Oui. Le guide part de zéro : chaque étape est montrée avec une capture et des numéros. Pour le montage, on utilise CapCut (gratuit) avec une structure simple à suivre.</p></details>
-    <details><summary>Il me faut un ordinateur ?</summary><p>Un ordinateur est plus confortable, mais tout se fait dans le navigateur : ElevenLabs, Suno et CapCut fonctionnent aussi sur téléphone.</p></details>
-    <details><summary>Quel budget pour les outils ?</summary><p>Il faut un abonnement ElevenLabs (environ 22 $ par mois pour la formule Creator) et, pour revendre des chansons, un abonnement Suno payant. Le module 2 détaille les coûts en crédits pour que tu fixes tes prix sans perdre d'argent.</p></details>
+    <details><summary>Je ne sais pas faire de montage, c'est pour moi ?</summary><p>Oui. Le guide part de zéro : chaque étape est montrée avec une capture et des numéros. Pour le montage, on utilise une application gratuite avec une structure simple à suivre.</p></details>
+    <details><summary>Il me faut un ordinateur ?</summary><p>Un ordinateur est plus confortable, mais tout se fait dans le navigateur, et les outils fonctionnent aussi sur téléphone.</p></details>
+    <details><summary>Quel budget pour les outils ?</summary><p>Il faut un abonnement à l'outil de voix et d'avatar (environ 22 $ par mois) et, pour revendre des chansons, un abonnement à l'outil de musique. Le module 2 détaille les coûts en crédits pour que tu fixes tes prix sans perdre d'argent.</p></details>
     <details><summary>Comment je reçois la formation ?</summary><p>Après ton paiement, tu reçois par email le lien de téléchargement (PDF + 6 vidéos). Si tu ne le vois pas, vérifie tes spams ou écris-nous sur WhatsApp au +229 01 46 97 25 65.</p></details>
     <details><summary>Je peux payer depuis la Côte d'Ivoire, le Congo, le Gabon… ?</summary><p>Oui, SasPay propose les moyens de paiement de plusieurs pays. Tu choisis ton pays au moment du paiement.</p></details>
     <details><summary>J'ai une question avant d'acheter</summary><p>Écris-moi sur WhatsApp au +229 01 46 97 25 65, je te réponds.</p></details>
@@ -297,36 +325,39 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- FINAL -->
 <section class="final"><div class="wrap">
   <p class="kick">Prêt à te lancer ?</p>
-  <h2>Ta première vidéo IA cette semaine</h2>
-  <p class="lead">Guide PDF de 27 pages, 6 vidéos, tous les prompts et scripts, pour 5 000 F seulement.</p>
+  <h2>Ta première vidéo qui vend, cette semaine</h2>
+  <p class="lead">Guide PDF de 30 pages, 6 vidéos, le bonus « premiers clients », tous les prompts et scripts. <s style="color:var(--mut)">8 000 F</s> <b>5 000 F</b> seulement, au prix de lancement.</p>
   <div class="btns">
     <a class="btn" href="https://link.saspay.me/68cfwxkkpai" data-buy>Obtenir la formation · 5 000 F</a>
     <a class="btn btn-wa" href="https://wa.me/2290146972565?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20la%20Formation%20Vid%C3%A9o%20IA%20%26%20Avatar">Poser une question</a>
   </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 BLESS MAX · BLESSMAX DIGITAL · Abomey-Calavi, Bénin · WhatsApp +229 01 46 97 25 65<br>ElevenLabs, Suno et CapCut sont des marques de leurs propriétaires respectifs. Formation indépendante.</div></footer>
+<footer><div class="wrap">© 2026 BLESS MAX · BLESSMAX DIGITAL · Abomey-Calavi, Bénin · WhatsApp +229 01 46 97 25 65<br>Formation indépendante.</div></footer>
 
-<div class="sticky-cta"><a class="btn" href="https://link.saspay.me/68cfwxkkpai" data-buy>Obtenir la formation · 5 000 F</a></div>
+<div class="sticky-cta"><a class="btn" href="https://link.saspay.me/68cfwxkkpai" data-buy>Payer 5 000 F · reçu tout de suite</a></div>
 
 <div class="modal" id="buy" role="dialog" aria-modal="true" aria-labelledby="buyT">
   <form class="box" id="buyF">
     <button type="button" class="x" aria-label="Fermer" data-close>×</button>
     <h3 id="buyT">Recevoir la formation</h3>
-    <p>5 000 F · Paiement sécurisé SasPay (Mobile Money ou carte). La formation est envoyée automatiquement à ton email.</p>
+    <p>5 000 F · Tu paies directement ici avec ton Mobile Money : tu choisis ton opérateur, tu valides sur ton téléphone et la formation arrive tout de suite par email.</p>
     <label for="fN">Nom et prénom</label><input id="fN" name="name" required autocomplete="name" placeholder="Ex : Awa Sossou">
     <label for="fE">Email (pour recevoir la formation)</label><input id="fE" name="email" type="email" required autocomplete="email" placeholder="ton@email.com">
     <label for="fC">Pays</label><select id="fC" name="country" autocomplete="country"><option value="BJ" data-dial="229">🇧🇯 Bénin (+229)</option><option value="CI" data-dial="225">🇨🇮 Côte d'Ivoire (+225)</option><option value="TG" data-dial="228">🇹🇬 Togo (+228)</option><option value="SN" data-dial="221">🇸🇳 Sénégal (+221)</option><option value="NE" data-dial="227">🇳🇪 Niger (+227)</option><option value="BF" data-dial="226">🇧🇫 Burkina Faso (+226)</option><option value="ML" data-dial="223">🇲🇱 Mali (+223)</option><option value="GN" data-dial="224">🇬🇳 Guinée (+224)</option><option value="CM" data-dial="237">🇨🇲 Cameroun (+237)</option><option value="CG" data-dial="242">🇨🇬 Congo-Brazzaville (+242)</option><option value="GA" data-dial="241">🇬🇦 Gabon (+241)</option><option value="CD" data-dial="243">🇨🇩 RD Congo (+243)</option><option value="CF" data-dial="236">🇨🇫 Centrafrique (+236)</option><option value="FR" data-dial="33">🇫🇷 France (+33)</option><option value="BE" data-dial="32">🇧🇪 Belgique (+32)</option><option value="CH" data-dial="41">🇨🇭 Suisse (+41)</option><option value="" data-dial="">🌍 Autre pays</option></select>
-    <label for="fP">Téléphone / WhatsApp</label><input id="fP" name="phone" type="tel" autocomplete="tel" placeholder="+229 01 23 45 67 89" value="+229 ">
+    <label for="fP" id="fPL">Téléphone / WhatsApp</label><input id="fP" name="phone" type="tel" autocomplete="tel" placeholder="+229 01 23 45 67 89" value="+229 ">
+    <div id="fNetW" style="display:none"><label>Ton opérateur Mobile Money</label><div class="nets" id="fNets"></div><div id="fOtpW" style="display:none"><label for="fO">Code de paiement (OTP)</label><p id="fOtpI" style="margin:0 0 8px;font-size:.85rem"></p><input id="fO" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div></div>
     <button class="btn" type="submit" id="fB">Continuer vers le paiement →</button>
     <div class="err" id="fErr"></div>
+    <div id="fWait" hidden><div class="okbig">📲</div><h2>Vérifie ton téléphone</h2><div class="op" id="fWaitOp">Mobile Money</div><p style="color:var(--txt);max-width:380px;margin:0 auto">Une demande de paiement de <b>5 000 F</b> arrive sur ton téléphone. <b>Confirme le paiement avec ton code secret</b> dans la minute.</p><div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="76" stroke="#2c2c36" stroke-width="10" fill="none"/><circle id="fRing" cx="85" cy="85" r="76" stroke="#F2C14E" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0"/></svg><div class="t"><span id="fCount">01:00</span><small>pour confirmer</small></div></div><div class="wsteps">1. Regarde l'écran de ton téléphone (ou tes notifications).<br>2. Vérifie le montant : <b>5 000 F</b>.<br>3. Tape ton <b>code secret Mobile Money</b> pour confirmer.</div><p style="font-size:.88rem;color:var(--gold2);margin-top:16px" id="fWaitT">Ne ferme pas cette page.</p></div>
+    <div class="wait" id="fOk" hidden><div class="okbig">✅</div><p><b>Paiement reçu, merci !</b></p><p>La formation vient d'être envoyée à <b id="fOkE"></b>. Pense à regarder aussi dans tes spams.</p><p style="font-size:.85rem!important;color:var(--mut)!important">Un souci ? WhatsApp +229 01 46 97 25 65</p></div>
   </form>
 </div>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBlzEiyYR0tDoOzGsFUhUH913Bvuv8FJ8ODX_6TNEdRmjjsmXkamsuiAp0ETCHXBiDVQ/exec"; // URL du script Google (livraison automatique)
 const FALLBACK = "https://link.saspay.me/68cfwxkkpai";
 const m=document.getElementById('buy'), f=document.getElementById('buyF'), err=document.getElementById('fErr'), b=document.getElementById('fB');
-document.querySelectorAll('[data-buy]').forEach(a=>a.addEventListener('click',e=>{ if(!SCRIPT_URL) return; e.preventDefault(); m.classList.add('on'); setTimeout(()=>document.getElementById('fN').focus(),50); }));
+document.querySelectorAll('[data-buy]').forEach(a=>a.addEventListener('click',e=>{ if(!SCRIPT_URL) return; e.preventDefault(); px('InitiateCheckout'); m.classList.add('on'); setTimeout(()=>document.getElementById('fN').focus(),50); }));
 m.addEventListener('click',e=>{ if(e.target===m||e.target.hasAttribute('data-close')) m.classList.remove('on'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') m.classList.remove('on'); });
 // Pays : l'indicatif suit le pays choisi, et le pays suit l'indicatif tapé
@@ -334,16 +365,68 @@ const fC=document.getElementById('fC'), fP=document.getElementById('fP');
 const dialOf=o=>o.dataset.dial||'';
 fC.addEventListener('change',()=>{ const d=dialOf(fC.selectedOptions[0]); const rest=fP.value.replace(/^\s*\+\d{1,3}\s*/,''); fP.value=d?('+'+d+' '+rest):rest; fP.focus(); });
 fP.addEventListener('input',()=>{ const v=fP.value.replace(/[^\d+]/g,''); if(v[0]!=='+') return; const opt=[...fC.options].filter(o=>o.dataset.dial).sort((a,b)=>b.dataset.dial.length-a.dataset.dial.length).find(o=>v.slice(1).startsWith(o.dataset.dial)); if(opt&&fC.value!==opt.value) fC.value=opt.value; });
-f.addEventListener('submit',async e=>{
-  e.preventDefault(); err.textContent=''; b.disabled=true; b.textContent='Préparation du paiement…';
+const fNetW=document.getElementById('fNetW'), fNets=document.getElementById('fNets'), fOtpW=document.getElementById('fOtpW'), fOtpI=document.getElementById('fOtpI'), fO=document.getElementById('fO'), fPL=document.getElementById('fPL'), fWait=document.getElementById('fWait'), fOk=document.getElementById('fOk'), fWaitT=document.getElementById('fWaitT');
+let NETS=null;
+const RANK=['mtn','orange','moov','wave','airtel','celtiis','togocel','free','expresso','mobi','djamo','paydunya'];
+const rk=c=>{const i=RANK.findIndex(p=>c.indexOf(p)===0);return i<0?99:i;};
+const netsOf=()=>((NETS&&NETS[fC.value])||[]).slice().sort((a,b)=>rk(a.code)-rk(b.code));
+const isDirect=()=>netsOf().length>0;
+const btnTxt=()=>isDirect()?'Payer 5 000 F maintenant':'Continuer vers le paiement →';
+function selNet(){ const n=f.querySelector('input[name=network]:checked'); return n?netsOf().find(x=>x.code===n.value):null; }
+function syncOtp(){ const n=selNet(); if(n&&n.otp){ fOtpW.style.display=''; fOtpI.textContent=(n.otp_instructions||'Ton opérateur demande un code de paiement avant de payer.').replace('{amount}','5000'); fO.required=true; } else { fOtpW.style.display='none'; fO.required=false; } }
+function renderNets(){
+  const list=netsOf(); fNets.innerHTML='';
+  list.forEach((n,i)=>{ const l=document.createElement('label'); l.className='net'; l.innerHTML='<input type="radio" name="network"><span></span>'; const inp=l.querySelector('input'); inp.value=n.code; if(i===0) inp.checked=true; inp.addEventListener('change',syncOtp); l.querySelector('span').textContent=n.name.replace(/\s*(Money|Mobile Money|MoMo|Cash)\b.*$/i,'').replace(/ (Bénin|Benin|CI|Cameroon|Cameroun|Burkina Faso|Mali|Niger|Togo|Senegal|Sénégal|Gabon|Congo Brazzaville|Côte d'Ivoire)$/i,'')||n.name; l.title=n.name; fNets.appendChild(l); });
+  fNetW.style.display=list.length?'':'none';
+  fPL.textContent=list.length?'Numéro Mobile Money (celui qui va payer)':'Téléphone / WhatsApp';
+  if(!b.disabled) b.textContent=btnTxt();
+  syncOtp();
+}
+const syncBJ=renderNets;
+fC.addEventListener('change',renderNets); fP.addEventListener('input',()=>{ const c=fC.value; setTimeout(()=>{ if(fC.value!==c) renderNets(); },0); });
+// Pays détecté automatiquement (fuseau horaire du téléphone)
+(function(){ try{
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  const map={'Africa/Porto-Novo':'BJ','Africa/Abidjan':'CI','Africa/Lome':'TG','Africa/Dakar':'SN','Africa/Niamey':'NE','Africa/Ouagadougou':'BF','Africa/Bamako':'ML','Africa/Conakry':'GN','Africa/Douala':'CM','Africa/Brazzaville':'CG','Africa/Libreville':'GA','Africa/Kinshasa':'CD','Africa/Lubumbashi':'CD','Africa/Bangui':'CF','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Zurich':'CH'};
+  const cc=map[tz]; if(cc&&[...fC.options].some(o=>o.value===cc)){ fC.value=cc; fC.dispatchEvent(new Event('change')); }
+}catch(x){} })();
+fetch(SCRIPT_URL+'?action=networks').then(r=>r.json()).then(d=>{ if(d&&d.networks){ NETS=d.networks; renderNets(); } }).catch(()=>{});
+const formEls=()=>[...f.children].filter(x=>x!==fWait&&x!==fOk&&!x.classList.contains('x'));
+function showPanel(p){ if(p!=='wait') stopCountdown(); formEls().forEach(x=>x.style.display=p?'none':''); fWait.hidden=p!=='wait'; fOk.hidden=p!=='ok'; if(!p) renderNets(); }
+let cdT=null;
+function startCountdown(){
+  clearInterval(cdT); const total=60, t0=Date.now(), ring=document.getElementById('fRing'), cnt=document.getElementById('fCount');
+  const tick=()=>{ const left=Math.max(0,total-Math.floor((Date.now()-t0)/1000)); cnt.textContent='00:'+String(left).padStart(2,'0'); ring.style.strokeDashoffset=String(477.5*(1-left/total));
+    if(left===0){ clearInterval(cdT); cnt.textContent='⏳'; fWaitT.textContent="Le temps est écoulé. Si tu as déjà confirmé, patiente encore un peu : on vérifie ton paiement…"; } };
+  tick(); cdT=setInterval(tick,500);
+}
+function stopCountdown(){ clearInterval(cdT); }
+let pollT=null;
+async function poll(id, t0){
+  if(Date.now()-t0>240000){ showPanel(null); err.textContent="Toujours pas de validation. Si tu as bien validé, tu recevras l'email dans quelques minutes. Sinon, réessaie."; b.disabled=false; b.textContent=btnTxt(); return; }
   try{
-    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:f.name.value,email:f.email.value,phone:(f.phone.value.replace(/\D/g,'').length>5?f.phone.value:''),country:f.country.value})});
+    const r=await fetch(SCRIPT_URL+'?action=status&id='+encodeURIComponent(id)); const d=await r.json();
+    if(d.status==='SUCCESS'){ px('Purchase'); document.getElementById('fOkE').textContent=f.email.value; showPanel('ok'); return; }
+    if(d.status==='FAILED'||d.status==='CANCELLED'){ showPanel(null); err.textContent="Le paiement n'a pas abouti (refusé, annulé ou solde insuffisant). Vérifie ton solde et réessaie."; b.disabled=false; b.textContent=btnTxt(); return; }
+  }catch(x){}
+  const s=Math.round((Date.now()-t0)/1000); if(s>=60) fWaitT.textContent=s<120?'Toujours en attente de ta confirmation… Si tu as déjà confirmé, patiente un peu.':'Si rien n\'est arrivé, ouvre le menu de ton Mobile Money pour voir les paiements en attente.';
+  pollT=setTimeout(()=>poll(id,t0),4000);
+}
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); px('AddPaymentInfo'); err.textContent=''; b.disabled=true; b.textContent=isDirect()?'Envoi de la demande de paiement…':'Préparation du paiement…';
+  try{
+    const payload={name:f.name.value,email:f.email.value,phone:(f.phone.value.replace(/\D/g,'').length>5?f.phone.value:''),country:f.country.value};
+    if(isDirect()){ const n=f.querySelector('input[name=network]:checked'); payload.network=n?n.value:''; if(fO.value.trim()) payload.otp=fO.value.trim(); }
+    if(isDirect()){ const sn=selNet(); document.getElementById('fWaitOp').textContent=(sn?sn.name:'Mobile Money')+' · '+(f.phone.value||''); document.getElementById('fCount').textContent='01:00'; document.getElementById('fRing').style.strokeDashoffset='0'; fWaitT.textContent='Envoi de la demande à ton opérateur… Ne ferme pas cette page.'; showPanel('wait'); }
+    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
     const d=await r.json();
+    if(d.ok&&d.payment_id){ showPanel('wait'); clearTimeout(pollT); fWaitT.textContent='Demande envoyée ✅ Ne ferme pas cette page.'; startCountdown(); pollT=setTimeout(()=>poll(d.payment_id,Date.now()),5000); return; }
     if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return; }
-    err.textContent=d.error||'Erreur, réessaie.';
-  }catch(x){ err.textContent='Connexion impossible. Réessaie ou écris-nous sur WhatsApp.'; }
-  b.disabled=false; b.textContent='Continuer vers le paiement →';
+    showPanel(null); err.textContent=d.error||'Erreur, réessaie.';
+  }catch(x){ showPanel(null); err.textContent='Connexion impossible. Réessaie ou écris-nous sur WhatsApp.'; }
+  b.disabled=false; b.textContent=btnTxt();
 });
+m.addEventListener('click',e=>{ if((e.target===m||e.target.hasAttribute('data-close'))&&!fOk.hidden){ showPanel(null); } });
 if(new URLSearchParams(location.search).get('paye')){ document.getElementById('thanks').classList.add('on'); if(SCRIPT_URL){ fetch(SCRIPT_URL+'?action=check').catch(()=>{}); setTimeout(()=>fetch(SCRIPT_URL+'?action=check').catch(()=>{}),45000);} }
 </script>
 </body>
